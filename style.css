@@ -1,19 +1,21 @@
-/* Custom styles for our Anime Theme */
+/* ===== สีและฟอนต์หลักของเว็บ ===== */
 body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #F0F8FF; /* Alice Blue - a very light sky blue */
-    color: #2c3e50; /* Dark Navy/Slate */
+    font-family: 'Prompt', sans-serif;
+    background-color: #FFF5F8; /* ✏️ สีพื้นหลัง (ชมพูอ่อน) */
+    color: #2c3e50;            /* สีตัวหนังสือ */
 }
 .font-anime {
-    font-family: 'Mochiy Pop One', sans-serif;
+    font-family: 'Mali', 'Prompt', sans-serif; /* ฟอนต์หัวข้อ */
+    font-weight: 700;
 }
 .text-sakura {
-    color: #FFB7C5; /* Cherry Blossom Pink */
+    color: #F48FB1; /* ✏️ สีชมพูของหัวข้อ */
 }
 .bg-navy {
     background-color: #2c3e50;
 }
-/* Style for the falling petals canvas */
+
+/* กลีบดอกไม้ร่วง */
 #sakura-canvas {
     position: fixed;
     top: 0;
@@ -21,48 +23,80 @@ body {
     width: 100%;
     height: 100%;
     z-index: 5;
-    pointer-events: none; /* Allows clicks to go through the canvas */
+    pointer-events: none; /* ให้กดทะลุไปโดนปุ่มข้างล่างได้ */
 }
-/* For hiding the scrollbar */
+
+/* ซ่อนแถบเลื่อนของการ์ด */
 .scrollbar-hide::-webkit-scrollbar {
     display: none;
 }
 .scrollbar-hide {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
-/* Custom styles for our Anime Theme */
-body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #F0F8FF; /* Alice Blue - a very light sky blue */
-    color: #2c3e50; /* Dark Navy/Slate */
-}
-.font-anime {
-    font-family: 'Mochiy Pop One', sans-serif;
-}
-.text-sakura {
-    color: #FFB7C5; /* Cherry Blossom Pink */
-}
-.bg-navy {
-    background-color: #2c3e50;
-}
-/* Style for the falling petals canvas */
-#sakura-canvas {
+/* ===== หน้าจอ "แตะเพื่อเปิด" ===== */
+#intro-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 5;
-    pointer-events: none; /* Allows clicks to go through the canvas */
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #F48FB1, #CE93D8);
+    transition: opacity 0.8s ease;
 }
-/* For hiding the scrollbar */
-.scrollbar-hide::-webkit-scrollbar {
-    display: none;
-}
-.scrollbar-hide {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+#intro-overlay.hide {
+    opacity: 0;
+    pointer-events: none;
 }
 
+/* ===== ปุ่มเปิด/ปิดเพลง ===== */
+#music-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 40;
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    background: #fff;
+    font-size: 26px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+#music-toggle:hover {
+    transform: scale(1.1);
+}
+#music-toggle.is-playing {
+    animation: music-spin 3s linear infinite;
+}
+@keyframes music-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== กล่องวิดีโอ ===== */
+.video-card {
+    background: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 6; /* ให้อยู่เหนือกลีบดอกไม้ */
+}
+.video-missing {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #FFE4EC;
+    color: #E75480;
+    font-size: 1.5rem;
+    text-align: center;
+}
+.video-missing small {
+    color: #B04A6A;
+    font-size: 1rem;
+}

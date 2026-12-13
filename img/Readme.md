@@ -1,23 +1,12 @@
-# Adding Photos and Videos
+# ใส่รูป วิดีโอ เพลง ในโฟลเดอร์นี้
 
-To personalize this template, add your own photos and videos to this folder.
+ตั้งชื่อไฟล์ให้ตรงตามนี้ (ดูรายละเอียดเพิ่มใน `วิธีแก้ไข.md` ที่โฟลเดอร์หลัก)
 
-## Steps
+- `song.mp3` – เพลงพื้นหลัง
+- `sa.mp4` – วิดีโอพื้นหลังหน้าแรก
+- `video1.mp4` – วิดีโอในส่วน "วิดีโอของเรา"
+- `img1.png` – `img4.png` – รูปในส่วน "เรื่องราวของเรา"
+- `image1.png` – `image6.png` – รูปในการ์ด "สิ่งที่รักเกี่ยวกับเธอ"
+- `1.png` – `12.png` – รูปในอัลบั้ม
 
-1. Place your **photos or videos** inside this folder.
-2. Rename your photos to match the filenames used in the `index.html` file.
-
-Example format:
-img/name_of_your_photo.jpg
-img/name_of_your_photo.png
-img/name_of_your_photo.jpeg
-
-Make sure the filename in `index.html` matches the name of your image file exactly.
-
-## Need Help?
-
-If you face any issues while setting this up, feel free to contact me.
-
-You can find my contact information in the **main README file of this repository**.
-
-I'm always happy to help!
+ชื่อไฟล์ห้ามมีช่องว่างหรือภาษาไทย ถ้าเป็น .jpg ให้แก้นามสกุลใน `index.html` ให้ตรงด้วย
